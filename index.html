@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="Viewport" contect="width=device-width,initial-scale=1.0">
+        <title>My Website
+        </title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <h1>Welcome to My Website</h1>
+        </header>
+        <main>
+            <section class=" card">
+                <h2>Information about me</h2>
+                <p>Hi! This is my first website , I wantb build my self.Let me look into it</p>
+                <form id="form">
+                    <p><input id="name" placeholder="Your name" required></p>
+        <p><textarea id="message" placeholder="Your message" required></textarea></p>
+        <button class="button">Send</button>
+        <p id="status"></p>
+      </form>
+
+            </section>
+        </main>
+        <footer>2026 My Website</footer>
+        <script>
+    const form = document.getElementById("form");
+    const statusText = document.getElementById("status");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const res = await fetch("/api/messages", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("name").value,
+            message: document.getElementById("message").value
+          })
+        });
+        statusText.textContent = res.ok ? "Message saved!" : "Something went wrong.";
+        if (res.ok) form.reset();
+      } catch {
+        statusText.textContent = "Cannot reach the server.";
+      }
+    });
+  </script>
+    </body>
+</html>

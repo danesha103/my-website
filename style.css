@@ -1,0 +1,35 @@
+body{
+    margin: 0;
+    font-family: Arial,sans-serif;
+    background:#f4f6f8;
+    color: #909193
+    text-align: center;
+}
+header{
+    background: #eb2585;
+    color: white;
+    padding: 30px 16px;
+}
+card{
+    background: rgb(255, 255, 255);
+    max-width: 400px;
+    margin: 30px auto;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+
+}
+button{
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: red;
+
+}
+footer{
+    padding: 16px;
+    font-size: 14px;
+}
